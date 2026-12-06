@@ -73,6 +73,11 @@ local function setup(state)
         },
         [finalField] = { [finalTasksField] = final },
     }
+    -- The native HUD snapshots the required count when its task list is rebuilt.
+    state.OnRep_CurrentMission = function(self)
+        self.displayedRequired = self.CurrentMission[visibleField][1][requiredField]
+    end
+    state:OnRep_CurrentMission()
     state.RevealHiddenTask_Int = function(_, id, index)
         assert(index == -1, "native lookup should select by ID")
         if id == "unavailable" then return end
@@ -154,6 +159,7 @@ for _, case in ipairs({ {5, 3}, {6, 5}, {11, 5}, {12, 9}, {16, 9} }) do
     counts.emit("server_StartGame", state)
     counts.drain()
     assert(visible[1][requiredField] == required, ("wrong tier for %d active players"):format(players))
+    assert(state.displayedRequired == required, ("HUD shows the old requirement for %d active players"):format(players))
     assert(visible[2][requiredField] == 0 and visible[3][requiredField] == 3, "non-counting and unconfigured tasks keep their counts")
     assert(#visible == 3 and hidden[7][requiredField] == 2 and final[1][requiredField] == 1,
         "hidden and final counts can be set independently of extra reveals and their player threshold")
@@ -167,6 +173,7 @@ for _, case in ipairs({ {5, 3}, {6, 5}, {11, 5}, {12, 9}, {16, 9} }) do
     counts.drain()
     assert(replacement[1][requiredField] == required and state.netUpdates == 1,
         "replacement mission data uses the same start-of-round tier")
+    assert(state.displayedRequired == required, "HUD must refresh after mission data is replaced")
 end
 local sawId = false
 for _, line in ipairs(counts.log) do
