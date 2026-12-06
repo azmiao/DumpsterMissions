@@ -115,7 +115,11 @@ local function updateRequirements(current, mission)
         changed = updateTaskArray(final[FINAL_TASKS], "final", players, report) or changed
     end
     if report then current.reportedRequirements = true end
-    if changed then current.state:ForceNetUpdate() end
+    if changed then
+        -- Lua's nested writes don't invoke the Blueprint RepNotify on the listen server.
+        current.state:OnRep_CurrentMission()
+        current.state:ForceNetUpdate()
+    end
 end
 
 local function contains(tasks, id)
