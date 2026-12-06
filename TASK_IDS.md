@@ -14,7 +14,7 @@
 | `house_3_breakanumberofwindows` | 打碎窗户 | 8 |
 | `heist_school_balloons` | 戳破气球 | 18 |
 
-例如 `["house_3_breakanumberofwindows"] = { [6] = 9, [12] = 10 }` 表示 6–11 人打碎 9 扇窗户、12 人起打碎 10 扇。**配置不会增加场景里的目标物**；加量前先确认关卡有足够数量。
+例如 `["house_3_breakanumberofwindows"] = { [6] = 9, [11] = 10 }` 表示 6–10 人打碎 9 扇窗户、11 人起打碎 10 扇。**配置不会增加场景里的目标物**；加量前先确认关卡有足够数量。
 
 表中数字是原版资产的 `Required`，不代表 4 人以上实机最终取值。`—` 表示该表未找到该 ID；`?` 表示确认 ID、未确认原始数量。4 人以上开局以 `LogTaskRequirements = true` 打出的 `TASK_INFO` 为准。
 
