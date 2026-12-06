@@ -96,13 +96,13 @@ local function setup(state)
 end
 
 local game = boot()
-local state = game.newRound(5)
+local state = game.newRound(6)
 local tasks = setup(state)
-state.PlayerArray[5].bIsInactive = true
+state.PlayerArray[6].bIsInactive = true
 game.emit("SetCurrentMissionParameters", state)
 game.drain()
-assert(#tasks == 1, "an inactive player must not trigger the five-player rule")
-state.PlayerArray[5].bIsInactive = false
+assert(#tasks == 1, "five active players must not trigger the six-player rule")
+state.PlayerArray[6].bIsInactive = false
 game.emit("server_StartGame", state)
 game.emit("SetCurrentMissionParameters", state)
 game.drain()
@@ -137,13 +137,13 @@ assert(#tasks == 3 and tasks[3][taskId]:ToString() == "bonus-2", "native array r
 local counts = boot([[return {
     MinPlayers = 20, ExtraObjectives = 0, LogTaskRequirements = true,
     RequiredByTask = {
-        ["already-visible"] = { [6] = 5, [12] = 9 },
+        ["already-visible"] = { [6] = 5, [11] = 9 },
         ["bonus-1"] = { [1] = 2 },
         ["non-counting"] = { [1] = 4 },
         escape = { [1] = 1 },
     },
 }]])
-for _, case in ipairs({ {5, 3}, {6, 5}, {11, 5}, {12, 9}, {16, 9} }) do
+for _, case in ipairs({ {5, 3}, {6, 5}, {10, 5}, {11, 9}, {15, 9}, {16, 9} }) do
     local players, required = case[1], case[2]
     state = counts.newRound(players + 3)
     state.PlayerArray[players + 1].bOnlySpectator = true
